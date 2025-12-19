@@ -30,6 +30,7 @@ interface Sound {
   icon: any;
   color: string;
   category: 'nature' | 'ambient' | 'white-noise';
+  audioUrl?: string; // Optional for MP3 files
 }
 
 interface SoothingSoundsProps {
@@ -45,7 +46,44 @@ const SoothingSounds = ({ onNavigate }: SoothingSoundsProps) => {
   const audioRefs = useRef<Record<string, HTMLAudioElement>>({});
 
   const sounds: Sound[] = [
-    // Rain Sounds
+    // Real MP3 Sounds (Top Priority)
+    { id: 'forest-rain', name: 'Forest Rain', description: 'Rain falling in the forest', icon: CloudRain, color: 'bg-green-600', category: 'nature', audioUrl: 'forest-rain-409787' },
+    { id: 'morning-rain', name: 'Morning Rain', description: 'Gentle morning rainfall', icon: CloudRain, color: 'bg-blue-400', category: 'nature', audioUrl: 'morning-rain-346863' },
+    { id: 'indoor-hard-rain', name: 'Indoor Hard Rain', description: 'Heavy rain from inside', icon: CloudRain, color: 'bg-blue-600', category: 'nature', audioUrl: 'indoor-hard-rain-sound-190883' },
+    { id: 'ocean-waves-crashing', name: 'Ocean Waves Crashing', description: 'Waves crashing on shoreline', icon: Waves, color: 'bg-cyan-600', category: 'nature', audioUrl: 'ocean-waves-crashing-the-shoreline-423649' },
+    { id: 'relaxing-ocean-waves', name: 'Relaxing Ocean Waves', description: 'High quality ocean waves', icon: Waves, color: 'bg-cyan-500', category: 'nature', audioUrl: 'relaxing-ocean-waves-high-quality-recorded-177004' },
+    { id: 'soft-ocean-waves', name: 'Soft Ocean Waves', description: 'Gentle waves on rock beach', icon: Waves, color: 'bg-cyan-400', category: 'nature', audioUrl: 'soft-ocean-waves-on-a-rock-beach-sound-190882' },
+    { id: 'gentle-ocean-birdsong', name: 'Gentle Ocean & Birdsong', description: 'Ocean waves with birds', icon: Waves, color: 'bg-cyan-300', category: 'nature', audioUrl: 'gentle-ocean-and-birdsong-24068' },
+    { id: 'water-relaxing', name: 'Water Relaxing', description: 'Peaceful water sounds', icon: Waves, color: 'bg-blue-300', category: 'nature', audioUrl: 'water-relaxing-sound-121599' },
+    { id: 'forest-bird-harmonies', name: 'Forest Bird Harmonies', description: 'Beautiful bird harmonies', icon: Bird, color: 'bg-green-500', category: 'nature', audioUrl: 'forest-bird-harmonies-258412' },
+    { id: 'bird-chipping', name: 'Bird Chipping', description: 'Birds chirping sounds', icon: Bird, color: 'bg-yellow-500', category: 'nature', audioUrl: 'bird-chipping-426107' },
+    { id: 'humming-bird', name: 'Humming Bird', description: 'Hummingbird sounds', icon: Bird, color: 'bg-yellow-400', category: 'nature', audioUrl: 'humming-bird-333662' },
+    { id: 'inhambu-whistle-bird', name: 'Inhambu Whistle Bird', description: 'Tatiri bird whistle', icon: Bird, color: 'bg-orange-500', category: 'nature', audioUrl: 'inhambu-whistle-bird-190067' },
+    { id: 'lapwing-bird', name: 'Lapwing Bird', description: 'Tatiri bird sound', icon: Bird, color: 'bg-yellow-600', category: 'nature', audioUrl: 'lapwing-bird-sound-tatiri-bird-sound-133498' },
+    { id: 'bamboo-flute', name: 'Bamboo Flute', description: 'Peaceful bamboo flute', icon: Music, color: 'bg-green-400', category: 'ambient', audioUrl: 'bamboo-flute-90224' },
+    { id: 'willow-flute', name: 'Willow Flute', description: 'Soothing willow flute', icon: Music, color: 'bg-green-300', category: 'ambient', audioUrl: 'willow-flute-88332' },
+    { id: 'relaxing-guitar', name: 'Relaxing Guitar', description: 'Peaceful guitar loop', icon: Music, color: 'bg-orange-400', category: 'ambient', audioUrl: 'relaxing-guitar-loop-v7-250408' },
+    { id: 'mantra-om', name: 'Mantra Om', description: 'Spiritual Om frequency', icon: Sun, color: 'bg-purple-500', category: 'ambient', audioUrl: 'mantra-om-voice-sound-spiritual-frequency-10-12235' },
+
+    // Additional MP3 Sounds
+    { id: 'thunderstorm-real', name: 'Thunderstorm', description: 'Real thunderstorm recording', icon: Zap, color: 'bg-purple-700', category: 'nature', audioUrl: 'thunderstorm-14708' },
+    { id: 'wind-real', name: 'Wind', description: 'Natural wind sounds', icon: Wind, color: 'bg-gray-500', category: 'nature', audioUrl: 'wind-363672' },
+    { id: 'crickets-short', name: 'Crickets', description: 'Cricket chirping sounds', icon: Moon, color: 'bg-green-800', category: 'nature', audioUrl: 'crickets-short-version-453029' },
+    { id: 'insect-chirping', name: 'Insect Chirping', description: 'Various insect sounds', icon: Sun, color: 'bg-green-600', category: 'nature', audioUrl: 'insect-chirping-393129' },
+    { id: 'baby-laugh', name: 'Baby Laugh', description: 'Happy baby sounds', icon: Heart, color: 'bg-pink-400', category: 'ambient', audioUrl: 'baby-laugh-and-babbel-20073' },
+    { id: 'concrete-footsteps', name: 'Concrete Footsteps', description: 'Walking on concrete', icon: Volume2, color: 'bg-gray-600', category: 'ambient', audioUrl: 'concrete-footsteps-6752' },
+    { id: 'fly-buzz', name: 'Fly Buzz', description: 'Buzzing fly sounds', icon: Sun, color: 'bg-yellow-700', category: 'nature', audioUrl: 'fly-buzz-zzz-noise-362906' },
+    { id: 'fly-insect', name: 'Fly Insect', description: 'Flying insect sounds', icon: Sun, color: 'bg-yellow-800', category: 'nature', audioUrl: 'fly-insect-381879' },
+    { id: 'haunting', name: 'Haunting', description: 'Mysterious haunting sounds', icon: Moon, color: 'bg-purple-900', category: 'ambient', audioUrl: 'haunting-50467' },
+    { id: 'haunting-horror', name: 'Haunting Horror', description: 'Spooky horror effects', icon: Moon, color: 'bg-red-900', category: 'ambient', audioUrl: 'haunting-horror-effect-229142' },
+    { id: 'something-strange', name: 'Something Strange', description: 'Mysterious strange sounds', icon: Moon, color: 'bg-indigo-900', category: 'ambient', audioUrl: 'something-strange-160387' },
+    { id: 'whistle-haunted', name: 'Whistle of Haunted Realm', description: 'Eerie whistle sounds', icon: Wind, color: 'bg-purple-800', category: 'ambient', audioUrl: 'whistle-of-the-haunted-realm-287347' },
+    { id: 'whistle-slide', name: 'Whistle Slide Down', description: 'Sliding whistle effect', icon: Wind, color: 'bg-blue-700', category: 'ambient', audioUrl: 'whistle-slide-down-04-352454' },
+    { id: 'wolf-whistle', name: 'Wolf Whistle', description: 'Wolf whistle sound', icon: Wind, color: 'bg-gray-700', category: 'ambient', audioUrl: 'wolf-whistle-6777' },
+    { id: 'woman-birth-moan', name: 'Woman Birth Moan', description: 'Light birthing sounds', icon: Heart, color: 'bg-pink-600', category: 'ambient', audioUrl: 'woman-giving-birth-light-moan-188996' },
+    { id: 'zombie-moans', name: 'Zombie Moans', description: 'Spooky zombie sounds', icon: Moon, color: 'bg-red-800', category: 'ambient', audioUrl: 'zombie-moans-29924' },
+
+    // Synthetic Sounds (Lower Priority)
     { id: 'light-rain', name: 'Light Rain', description: 'Gentle drizzle on leaves', icon: CloudRain, color: 'bg-blue-400', category: 'nature' },
     { id: 'heavy-rain', name: 'Heavy Rain', description: 'Intense rainfall', icon: CloudRain, color: 'bg-blue-600', category: 'nature' },
     { id: 'rain-on-roof', name: 'Rain on Roof', description: 'Raindrops on metal roof', icon: CloudRain, color: 'bg-blue-500', category: 'nature' },
@@ -180,6 +218,7 @@ const SoothingSounds = ({ onNavigate }: SoothingSoundsProps) => {
       initialVolumes[sound.id] = 50;
     });
     setVolumes(initialVolumes);
+    console.log('Initialized volumes for', sounds.length, 'sounds');
   }, []);
 
   // Create synthetic audio using Web Audio API
@@ -201,8 +240,8 @@ const SoothingSounds = ({ onNavigate }: SoothingSoundsProps) => {
     };
 
     const soundGenerators = {
-      rain: () => {
-        // Pink noise for rain sound
+      'light-rain': () => {
+        // Light rain - soft pink noise with gentle filtering
         noiseBuffer = createNoise();
         const source = audioContext.createBufferSource();
         source.buffer = noiseBuffer;
@@ -210,52 +249,8 @@ const SoothingSounds = ({ onNavigate }: SoothingSoundsProps) => {
 
         const filter = audioContext.createBiquadFilter();
         filter.type = 'lowpass';
-        filter.frequency.value = 1000;
-
-        gainNode = audioContext.createGain();
-        gainNode.gain.value = 0.3;
-
-        source.connect(filter);
-        filter.connect(gainNode);
-        gainNode.connect(audioContext.destination);
-
-        return { source, gainNode };
-      },
-      ocean: () => {
-        // Low frequency oscillation for waves
-        oscillator = audioContext.createOscillator();
-        oscillator.type = 'sine';
-        oscillator.frequency.value = 0.1;
-
-        const lfo = audioContext.createOscillator();
-        lfo.type = 'sine';
-        lfo.frequency.value = 0.05;
-
-        gainNode = audioContext.createGain();
-        gainNode.gain.value = 0.2;
-
-        const lfoGain = audioContext.createGain();
-        lfoGain.gain.value = 50;
-
-        lfo.connect(lfoGain);
-        lfoGain.connect(oscillator.frequency);
-
-        oscillator.connect(gainNode);
-        gainNode.connect(audioContext.destination);
-
-        lfo.start();
-        return { source: oscillator, gainNode };
-      },
-      wind: () => {
-        // White noise filtered for wind
-        noiseBuffer = createNoise();
-        const source = audioContext.createBufferSource();
-        source.buffer = noiseBuffer;
-        source.loop = true;
-
-        const filter = audioContext.createBiquadFilter();
-        filter.type = 'highpass';
-        filter.frequency.value = 200;
+        filter.frequency.value = 800;
+        filter.Q.value = 0.5;
 
         gainNode = audioContext.createGain();
         gainNode.gain.value = 0.15;
@@ -266,14 +261,204 @@ const SoothingSounds = ({ onNavigate }: SoothingSoundsProps) => {
 
         return { source, gainNode };
       },
-      default: () => {
-        // Simple tone for other sounds
-        oscillator = audioContext.createOscillator();
-        oscillator.type = 'sine';
-        oscillator.frequency.value = 220;
+      'heavy-rain': () => {
+        // Heavy rain - more intense noise with lower frequency
+        noiseBuffer = createNoise();
+        const source = audioContext.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+
+        const filter = audioContext.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 1200;
+        filter.Q.value = 1.0;
 
         gainNode = audioContext.createGain();
-        gainNode.gain.value = 0.1;
+        gainNode.gain.value = 0.35;
+
+        source.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        return { source, gainNode };
+      },
+      'ocean-waves': () => {
+        // Ocean waves - low frequency oscillation with noise
+        const waveOsc = audioContext.createOscillator();
+        waveOsc.type = 'sine';
+        waveOsc.frequency.value = 0.3;
+
+        const lfo = audioContext.createOscillator();
+        lfo.type = 'sine';
+        lfo.frequency.value = 0.1;
+
+        const lfoGain = audioContext.createGain();
+        lfoGain.gain.value = 0.2;
+
+        // Add some noise for texture
+        noiseBuffer = createNoise();
+        const noiseSource = audioContext.createBufferSource();
+        noiseSource.buffer = noiseBuffer;
+        noiseSource.loop = true;
+
+        const noiseFilter = audioContext.createBiquadFilter();
+        noiseFilter.type = 'lowpass';
+        noiseFilter.frequency.value = 400;
+
+        const noiseGain = audioContext.createGain();
+        noiseGain.gain.value = 0.1;
+
+        gainNode = audioContext.createGain();
+        gainNode.gain.value = 0.25;
+
+        lfo.connect(lfoGain);
+        lfoGain.connect(waveOsc.frequency);
+
+        waveOsc.connect(gainNode);
+        noiseSource.connect(noiseFilter);
+        noiseFilter.connect(noiseGain);
+        noiseGain.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        lfo.start();
+        noiseSource.start();
+        return { source: waveOsc, gainNode };
+      },
+      'gentle-wind': () => {
+        // Gentle wind - filtered white noise with modulation
+        noiseBuffer = createNoise();
+        const source = audioContext.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+
+        const filter = audioContext.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.value = 300;
+
+        const lfo = audioContext.createOscillator();
+        lfo.type = 'sine';
+        lfo.frequency.value = 0.2;
+
+        const lfoGain = audioContext.createGain();
+        lfoGain.gain.value = 100;
+
+        gainNode = audioContext.createGain();
+        gainNode.gain.value = 0.12;
+
+        lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+
+        source.connect(filter);
+        filter.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        lfo.start();
+        return { source, gainNode };
+      },
+      'forest-ambience': () => {
+        // Forest - mix of filtered noise and subtle tones
+        noiseBuffer = createNoise();
+        const source = audioContext.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+
+        const filter = audioContext.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 600;
+        filter.Q.value = 2.0;
+
+        // Add subtle bird-like tones
+        const birdOsc = audioContext.createOscillator();
+        birdOsc.type = 'sine';
+        birdOsc.frequency.value = 800;
+
+        const birdGain = audioContext.createGain();
+        birdGain.gain.value = 0.05;
+
+        gainNode = audioContext.createGain();
+        gainNode.gain.value = 0.18;
+
+        source.connect(filter);
+        filter.connect(gainNode);
+        birdOsc.connect(birdGain);
+        birdGain.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        return { source, gainNode };
+      },
+      'campfire': () => {
+        // Campfire - crackling noise with random pops
+        noiseBuffer = createNoise();
+        const source = audioContext.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+
+        const filter = audioContext.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.value = 100;
+
+        const filter2 = audioContext.createBiquadFilter();
+        filter2.type = 'lowpass';
+        filter2.frequency.value = 2000;
+
+        gainNode = audioContext.createGain();
+        gainNode.gain.value = 0.2;
+
+        source.connect(filter);
+        filter.connect(filter2);
+        filter2.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        return { source, gainNode };
+      },
+      'thunderstorm': () => {
+        // Thunderstorm - heavy rain with low rumble
+        noiseBuffer = createNoise();
+        const source = audioContext.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+
+        const rainFilter = audioContext.createBiquadFilter();
+        rainFilter.type = 'lowpass';
+        rainFilter.frequency.value = 1000;
+
+        // Add thunder rumble
+        const thunderOsc = audioContext.createOscillator();
+        thunderOsc.type = 'sawtooth';
+        thunderOsc.frequency.value = 60;
+
+        const thunderGain = audioContext.createGain();
+        thunderGain.gain.value = 0.1;
+
+        gainNode = audioContext.createGain();
+        gainNode.gain.value = 0.3;
+
+        source.connect(rainFilter);
+        rainFilter.connect(gainNode);
+        thunderOsc.connect(thunderGain);
+        thunderGain.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+
+        return { source, gainNode };
+      },
+      default: () => {
+        // Default ambient tone with variation
+        oscillator = audioContext.createOscillator();
+        oscillator.type = 'sine';
+
+        // Create different frequencies based on sound ID
+        const frequencies = {
+          'morning-birds': 1200,
+          'tropical-birds': 800,
+          'piano': 440,
+          'meditation': 528,
+          'night-sounds': 200
+        };
+
+        oscillator.frequency.value = frequencies[soundId as keyof typeof frequencies] || (220 + Math.random() * 300);
+
+        gainNode = audioContext.createGain();
+        gainNode.gain.value = 0.08;
 
         oscillator.connect(gainNode);
         gainNode.connect(audioContext.destination);
@@ -289,72 +474,106 @@ const SoothingSounds = ({ onNavigate }: SoothingSoundsProps) => {
   useEffect(() => {
     sounds.forEach(sound => {
       if (!audioRefs.current[sound.id]) {
-        // Create a mock audio element that uses Web Audio API
-        const mockAudio = {
-          play: async () => {
-            try {
-              const generator = createSyntheticAudio(sound.id);
-              const { source, gainNode } = generator();
+        if (sound.audioUrl) {
+          // Use real MP3 file - construct proper path for public folder
+          const audioPath = `/sounds/${sound.audioUrl}.mp3`;
+          const audio = new Audio(audioPath);
+          audio.loop = true;
+          audio.volume = 0.5;
+          audio.preload = 'metadata';
 
-              // Store references for later control
-              (mockAudio as any)._source = source;
-              (mockAudio as any)._gainNode = gainNode;
+          // Handle audio loading errors gracefully
+          audio.addEventListener('error', (e) => {
+            console.warn(`Failed to load audio for ${sound.name} at ${audioPath}:`, e);
+          });
 
-              source.start();
-              return Promise.resolve();
-            } catch (error) {
-              console.warn(`Failed to start audio for ${sound.name}:`, error);
-              return Promise.reject(error);
-            }
-          },
-          pause: () => {
-            if ((mockAudio as any)._source) {
-              (mockAudio as any)._source.stop();
-              (mockAudio as any)._source = null;
-            }
-          },
-          set volume(value: number) {
-            if ((mockAudio as any)._gainNode) {
-              (mockAudio as any)._gainNode.gain.value = value * 0.3; // Scale down for comfort
-            }
-          },
-          get volume() {
-            return (mockAudio as any)._gainNode ? (mockAudio as any)._gainNode.gain.value / 0.3 : 0.5;
-          },
-          set muted(value: boolean) {
-            if ((mockAudio as any)._gainNode) {
-              (mockAudio as any)._gainNode.gain.value = value ? 0 : 0.3;
-            }
-          },
-          currentTime: 0,
-          loop: true
-        };
+          // Add load event listener for debugging
+          audio.addEventListener('loadeddata', () => {
+            console.log(`Successfully loaded audio for ${sound.name}`);
+          });
 
-        audioRefs.current[sound.id] = mockAudio as any;
+          audioRefs.current[sound.id] = audio;
+        } else {
+          // Create synthetic audio using Web Audio API
+          const mockAudio = {
+            play: async () => {
+              try {
+                const generator = createSyntheticAudio(sound.id);
+                const { source, gainNode } = generator();
+
+                // Store references for later control
+                (mockAudio as any)._source = source;
+                (mockAudio as any)._gainNode = gainNode;
+
+                source.start();
+                return Promise.resolve();
+              } catch (error) {
+                console.warn(`Failed to start audio for ${sound.name}:`, error);
+                return Promise.reject(error);
+              }
+            },
+            pause: () => {
+              if ((mockAudio as any)._source) {
+                (mockAudio as any)._source.stop();
+                (mockAudio as any)._source = null;
+              }
+            },
+            set volume(value: number) {
+              if ((mockAudio as any)._gainNode) {
+                (mockAudio as any)._gainNode.gain.value = value * 0.3; // Scale down for comfort
+              }
+            },
+            get volume() {
+              return (mockAudio as any)._gainNode ? (mockAudio as any)._gainNode.gain.value / 0.3 : 0.5;
+            },
+            set muted(value: boolean) {
+              if ((mockAudio as any)._gainNode) {
+                (mockAudio as any)._gainNode.gain.value = value ? 0 : 0.3;
+              }
+            },
+            currentTime: 0,
+            loop: true
+          };
+
+          audioRefs.current[sound.id] = mockAudio as any;
+        }
       }
     });
   }, []);
 
   const toggleSound = async (soundId: string) => {
+    console.log(`Toggling sound: ${soundId}`);
     const newPlayingSounds = new Set(playingSounds);
     const audio = audioRefs.current[soundId];
+    const sound = sounds.find(s => s.id === soundId);
+
+    if (!audio) {
+      console.error(`No audio found for sound: ${soundId}`);
+      return;
+    }
 
     if (playingSounds.has(soundId)) {
+      console.log(`Stopping sound: ${soundId}`);
       newPlayingSounds.delete(soundId);
       if (audio) {
         audio.pause();
         audio.currentTime = 0;
       }
     } else {
+      console.log(`Starting sound: ${soundId}`);
       newPlayingSounds.add(soundId);
       if (audio) {
         try {
           // Set volume based on current settings
-          audio.volume = (volumes[soundId] / 100) * (masterVolume[0] / 100);
+          const currentVolume = volumes[soundId] || 50;
+          audio.volume = (currentVolume / 100) * (masterVolume[0] / 100);
           audio.muted = isMuted;
+
+          console.log(`Playing audio for ${soundId} with volume ${audio.volume}`);
           await audio.play();
+          console.log(`Successfully started playing ${soundId}`);
         } catch (error) {
-          console.warn(`Failed to play audio for ${soundId}:`, error);
+          console.error(`Failed to play audio for ${soundId}:`, error);
           // Remove from playing sounds if playback failed
           newPlayingSounds.delete(soundId);
         }
@@ -496,7 +715,7 @@ const SoothingSounds = ({ onNavigate }: SoothingSoundsProps) => {
                       <span>Nature Sounds Library</span>
                     </CardTitle>
                     <CardDescription>
-                      Choose from over 80 different nature sounds and ambient tracks
+                      Choose  different nature sounds and ambient tracks
                     </CardDescription>
                   </div>
                   <Button
