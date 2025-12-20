@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-
+import WellnessTodo from "@/components/WellnessTodo";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,15 +51,6 @@ interface Journey {
   created_at: string;
 }
 
-interface RecentJournalEntry {
-  mood_score: number;
-  energy_level: number;
-  stress_level: number;
-  anxiety_level: number;
-  date: string;
-  notes: string | null;
-}
-
 interface RecentActivity {
   id: string;
   type: 'journal' | 'chat' | 'community' | 'assessment';
@@ -67,12 +58,6 @@ interface RecentActivity {
   description?: string;
   timestamp: string;
   color: string;
-}
-
-interface WellnessTodo {
-  id: string;
-  text: string;
-  completed: boolean;
 }
 
 interface AnalyticsData {
@@ -91,29 +76,6 @@ const Dashboard = ({ onTabChange }: DashboardProps) => {
   const [completedSessions, setCompletedSessions] = useState(0);
   const [analyticsTab, setAnalyticsTab] = useState<'workflows' | 'sessions' | 'views'>('workflows');
   const [recentActivities, setRecentActivities] = useState<RecentActivity[]>([]);
-  const [wellnessTodos, setWellnessTodos] = useState<WellnessTodo[]>([
-    {
-      id: '1',
-      text: 'Complete daily mood journal',
-      completed: true
-    },
-    {
-      id: '2',
-      text: 'Practice mindfulness meditation',
-      completed: true
-    },
-    {
-      id: '3',
-      text: 'Join community discussion',
-      completed: false
-    },
-    {
-      id: '4',
-      text: 'Schedule therapy session',
-      completed: false
-    }
-  ]);
-  const [newTodoText, setNewTodoText] = useState('');
   const [analyticsData, setAnalyticsData] = useState<AnalyticsData[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -288,24 +250,6 @@ const Dashboard = ({ onTabChange }: DashboardProps) => {
     if (diffInDays < 7) return `${diffInDays} day${diffInDays > 1 ? 's' : ''} ago`;
 
     return time.toLocaleDateString();
-  };
-
-  const addTodo = () => {
-    if (newTodoText.trim()) {
-      const newTodo: WellnessTodo = {
-        id: Date.now().toString(),
-        text: newTodoText.trim(),
-        completed: false
-      };
-      setWellnessTodos([...wellnessTodos, newTodo]);
-      setNewTodoText('');
-    }
-  };
-
-  const toggleTodo = (id: string) => {
-    setWellnessTodos(wellnessTodos.map(todo =>
-      todo.id === id ? { ...todo, completed: !todo.completed } : todo
-    ));
   };
 
   // Generate mood distribution data for pie chart
@@ -655,70 +599,8 @@ const Dashboard = ({ onTabChange }: DashboardProps) => {
 
           {/* Right Sidebar - Todo & Emergency Support */}
           <div className="lg:col-span-2 space-y-6">
-            {/* React Todo Component - Now First */}
-            <Card className="border-0 shadow-sm bg-gray-50">
-              <CardHeader className="pb-4">
-                <CardTitle className="text-xl font-bold text-gray-900">
-                  Wellness Todo Component
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {/* Add new task input */}
-                <div className="flex space-x-2">
-                  <Input
-                    placeholder="Add a new wellness task"
-                    value={newTodoText}
-                    onChange={(e) => setNewTodoText(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && addTodo()}
-                    className="flex-1 border-gray-300 rounded-lg"
-                  />
-                  <Button
-                    onClick={addTodo}
-                    className="bg-blue-600 hover:bg-blue-700 text-white px-6 rounded-lg"
-                  >
-                    Add
-                  </Button>
-                </div>
-
-                {/* Todo list - Max 3 visible with scrollable overflow */}
-                <div className="space-y-3 max-h-58 overflow-y-auto">
-                  {wellnessTodos.map((todo, index) => (
-                    <div
-                      key={todo.id}
-                      className={`flex items-center space-x-3 p-2 hover:bg-gray-100 rounded-lg transition-colors ${index >= 3 ? 'border-t border-gray-200 pt-3 mt-3' : ''
-                        }`}
-                      style={{
-                        display: index < 3 ? 'flex' : wellnessTodos.length > 3 ? 'flex' : 'flex'
-                      }}
-                    >
-                      <button
-                        onClick={() => toggleTodo(todo.id)}
-                        className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${todo.completed
-                          ? 'bg-green-500 border-green-500 text-white'
-                          : 'border-gray-300 hover:border-green-400'
-                          }`}
-                      >
-                        {todo.completed && (
-                          <CheckCircle className="w-4 h-4" />
-                        )}
-                      </button>
-                      <span
-                        className={`flex-1 text-sm ${todo.completed
-                          ? 'text-gray-500 line-through'
-                          : 'text-gray-900'
-                          }`}
-                      >
-                        {todo.text}
-                      </span>
-                    </div>
-                  ))}
-
-                </div>
-              </CardContent>
-            </Card>
-
-
-
+            {/* Wellness Todo Component with Webhook Integration */}
+            <WellnessTodo />
           </div>
         </div>
 

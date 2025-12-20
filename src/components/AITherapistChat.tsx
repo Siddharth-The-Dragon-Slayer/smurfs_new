@@ -4,8 +4,8 @@ const AITherapistChat = () => {
   const [language, setLanguage] = useState('hindi');
 
   const agentIds = {
-    hindi: 'agent_01k02e1tfre38rrs86zw30c1np',
-    english: 'agent_5901k30s4mxgfextx6gbp0nwpke1'
+    hindi: 'agent_1801k7bf7xe8ekqskm61xds1nr74',
+    english: 'agent_3801k7bf2ehrfwer9m592j07chdv'
   };
 
   return (
@@ -46,7 +46,7 @@ const AITherapistChat = () => {
         <div style={{ height: '100%', width: '100%' }}>
           <elevenlabs-convai agent-id={agentIds[language as keyof typeof agentIds]}></elevenlabs-convai>
         </div>
-        <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+        <script src="https://unpkg.com/@elevenlabs/convai-widget-embed@beta" async type="text/javascript"></script>
       </div>
     </div>
   );

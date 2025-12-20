@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/hooks/useAuth";
-import { 
-  MessageCircle, 
-  Users, 
-  BookOpen, 
-  Menu, 
-  X, 
+import {
+  MessageCircle,
+  Users,
+  BookOpen,
+  Menu,
+  X,
   LayoutDashboard,
   Map,
   LogOut,
@@ -75,7 +75,7 @@ const Navigation = ({ activeTab, onTabChange, user }: NavigationProps) => {
                 </AvatarFallback>
               </Avatar>
             </div>
-            
+
             <Button
               variant="ghost"
               size="sm"
@@ -122,7 +122,7 @@ const Navigation = ({ activeTab, onTabChange, user }: NavigationProps) => {
                 </Button>
               );
             })}
-            
+
             {/* Mobile User Info & Sign Out */}
             <div className="pt-4 border-t border-border">
               <div className="flex items-center space-x-2 px-3 py-2">
