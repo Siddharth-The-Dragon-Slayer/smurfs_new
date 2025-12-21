@@ -1,3 +1,5 @@
+https://www.canva.com/design/DAG8HA_bG9Q/pgRKKCh2OXWeltXmo9kD4A/edit
+
 # heAl - Mental Health & Wellness Platform
 
 A comprehensive mental health platform featuring AI therapy chat, daily mood journaling, community support, and personalized wellness journeys.
