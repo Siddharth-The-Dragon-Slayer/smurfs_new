@@ -1,11 +1,10 @@
-https://www.canva.com/design/DAG8HA_bG9Q/pgRKKCh2OXWeltXmo9kD4A/edit
+
 
 # heAl - Mental Health & Wellness Platform
 
 A comprehensive mental health platform featuring AI therapy chat, daily mood journaling, community support, and personalized wellness journeys.
 
-> **Repository**: https://github.com/russianchild/Smurfs.git  
-> **Status**: Active Development ✅
+
 
 ## Features
 
@@ -25,23 +24,6 @@ A comprehensive mental health platform featuring AI therapy chat, daily mood jou
 - **Build Tool**: Vite
 - **State Management**: React Query (TanStack Query)
 
-## Project info
-
-**URL**: https://lovable.dev/projects/221b4dac-27e0-4f0a-8e64-1241f46e855b
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/221b4dac-27e0-4f0a-8e64-1241f46e855b) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
 
 The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
@@ -85,11 +67,6 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/221b4dac-27e0-4f0a-8e64-1241f46e855b) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
 
 Yes, you can!
 
